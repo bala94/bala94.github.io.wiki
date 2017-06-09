@@ -102,8 +102,8 @@ mapStateToProps(state){
     breakpoint: state.breakpoint
   }
 }
-
 )
+connect(mapStateToProps,null)(ExampleComponent);
 ```
 
 That's all it takes. It's just one example. When your application grows, you might need more Components/Container to be aware of breakpoints. So it does makes sense to keep the Breakpoint in Store and the calculation logic in reducer. Then your component is free from the extra burden!!.
