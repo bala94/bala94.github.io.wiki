@@ -111,7 +111,7 @@ That's all it takes. It's just one example. When your application grows, you mig
 ## Available breakpoints
    isExtraSmall, isSmall, isMedium, isLarge, isExtraLarge. (The breakpoint calculation is same as bootstrap's [breakpoint](https://v4-alpha.getbootstrap.com/layout/overview/).
 
-   Apart from these store breakpoint variables, _width _and _height_ also available. So if you want your custom breakpoint logic, you can use these. 
+   Apart from these store breakpoint variables,  _width_  and _height_ also available. So if you want your custom breakpoint logic, you can use these. 
 
 
 ## Features
