@@ -2,10 +2,11 @@
 
 This is a helper library to make your redux based application more responsive. 
 
-If you use Redux in your application You may need **redux-breakpoint** library for the following cases,
-     * When you have to write different rendering logic for different device width breakpoint. Because, your JS is not a close friend with CSS media-query. 
+If you use Redux in your application You may need **redux-breakpoint** library for the following cases:
 
-     * If you are writing or using any component level responsive library to detect width change/ breakpoint change, then you're against the core principle of Redux - **Single source of truth. **  Device width change / breakpoint change is common for all component, So it must be in redux store.
+     1) When you have to write different rendering logic for different device width breakpoint. Because, your JS is not a close friend with CSS media-query. 
+
+     2) If you are writing or using any component level responsive library to detect width change/ breakpoint change, then you're against the core principle of Redux - **Single source of truth. **  Device width change / breakpoint change is common for all component, So it must be in redux store.
 
 
 ## Installation
