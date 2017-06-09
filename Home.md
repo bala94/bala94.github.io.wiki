@@ -4,7 +4,7 @@ This is a helper library to make your redux based application more responsive.
 
  You may need _redux-breakpoint_ library for the following cases:
 
-1) When you have to write different rendering logic for different device width breakpoint. (JS and CSS media-query are not mutual friends). 
+1) When you have to write different rendering logic for different device width breakpoint. (Reminder! JS and CSS media-query are not mutual friends). 
 
 2) If you are writing or using any component level responsive library to detect width change/ breakpoint change, then you're against the core principle of Redux - **Single source of truth** .  Device width change / breakpoint change is global for your application, So it must be in redux store.
 
@@ -50,12 +50,25 @@ ReactDOM.render(
  
 
 
-###  syncBreakPointWithStore() 
+###  syncBreakPointWithStore(store,config) 
   This is similar to syncHistoryWithStore from react-redux-router.
   As soon as you created the store object, call syncBreakPointWithStore function by passing your store object as written in the above code.
 
+  The second parameter config is an optional parameter. Use it only if you want to change the default debounce settings.
+  By default, debounce is True and debounceTime is 100ms. 
+  ex:  
+  ```
+   syncBreakPointWithStore(store, {
+          debounceTime: 200
+       })
+  ```
+   syncBreakPointWithStore(store, {
+          debounce: false
+       })
+  
+
 ### breakpointReducer
-  This is similar to routerReducer from react-redux-router. Wherever you combine the reducer, just add this along. 
+  This is similar to routerReducer from react-redux-router. Wherever you combine your other reducers, just add this along. 
 
 
 ### Example usage
@@ -73,7 +86,7 @@ class ExampleComponent extends React.Component{
    render(){
       let orientation = "horizontal";
       let {breakpoint} = this.props;
-      if(breakpoint.isSmall){
+      if(breakpoint.isExtraSmall){
          orientation = "vertical";
       } 
        
@@ -93,4 +106,21 @@ mapStateToProps(state){
 )
 ```
 
-That's all it takes. It's just one example. When your application grow, you might need more Components/Container to be aware of breakpoints. So it does makes sense to keep the Breakpoint in Store and the calculation logic in reducer.
+That's all it takes. It's just one example. When your application grows, you might need more Components/Container to be aware of breakpoints. So it does makes sense to keep the Breakpoint in Store and the calculation logic in reducer. Then your component is free from the extra burden!!.
+
+## Available breakpoints
+   isExtraSmall, isSmall, isMedium, isLarge, isExtraLarge. (The breakpoint calculation is same as bootstrap's [breakpoint](https://v4-alpha.getbootstrap.com/layout/overview/).
+
+   Apart from these store breakpoint variables, _width _and _height_ also available. So if you want your custom breakpoint logic, you can use these. 
+
+
+## Features
+1. It uses [Debounce](https://medium.com/@_jh3y/throttling-and-debouncing-in-javascript-b01cad5c8edf) logic to avoid unwanted dispatches, in turn it'll avoid unwanted re-rendering.
+
+2. This library is not only for breakpoint, it also can be used as window resize trigger. If any of your components/container has to use resize listener for xxx reason, it's very easy to subscribe to store rather than adding 'resize' listener to window and writing debounce or throttle logic again.  If you don't want your component to be re-rendered, you can use componentShouldUpdate() react lifecycle method. 
+
+## Next Steps
+
+1. Accepting custom breakpoint in the config parameter.
+2. Options for listening only to Width change or Only height change. (If needed)
+3. Explore on ES7 decorator.  The plan is, just adding @Breakpoint decorator to any component should make the component to be connected to store and the breakpoint to be mapped to the component props. 
